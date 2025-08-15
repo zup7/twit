@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="page-header">
+<h1>Welcome, {% if user.is_authenticated %}{{ user.username }}{% else %}Guest{% endif %}!</h1>
+<p>This is the home page. Navigate to the other pages using the links below:</p>
+</div>
+
+<div class="tweet-list">
+{% for tweet in tweets %}
+<div class="tweet">
+<div class="tweet-header">
+<span class="tweet-username">@{{ tweet.user.username }}</span>
+<span class="tweet-date">{{ tweet.created_at|date:"M d, Y" }}</span>
+</div>
+<p class="tweet-content">{{ tweet.content }}</p>
+{% if tweet.image %}
+<img src="{{ tweet.image.url }}" alt="Tweet image" class="tweet-image">
+{% endif %}
+</div>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}My App{% endblock %}</title>
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+<header>
+<div class="container">
+<a href="{% url 'home' %}" class="logo">My App</a>
+<nav>
+<ul>
+<li><a href="{% url 'home' %}">Home</a></li>
+{% if user.is_authenticated %}
+<li><a href="{% url 'tweet_post' %}">Post Tweet</a></li>
+<li>
+<form action="{% url 'logout' %}" method="post" style="display: inline;">
+{% csrf_token %}
+<button type="submit" style="background: none; border: none; color: inherit; font: inherit; cursor: pointer; padding: 0;">Log Out</button>
+</form>
+</li>
+{% else %}
+<li><a href="{% url 'login' %}">Log In</a></li>
+<li><a href="{% url 'register' %}">Register</a></li>
+{% endif %}
+</ul>
+</nav>
+</div>
+</header>
+<main>
+<div class="container">
+{% block content %}
+{% endblock %}
+</div>
+</main>
+</body>
+</html>
